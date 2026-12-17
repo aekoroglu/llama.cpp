@@ -183,9 +183,9 @@ typedef uint64_t ggml_cuda_thread_mask_t;
 
 #define __CUDA_ARCH__ 1300
 
-#if defined(__gfx900__) || defined(__gfx906__) || defined(__gfx909__) || defined(__gfx90c__)
+#if defined(__gfx900__) || defined(__gfx906__) || defined(__gfx909__) || defined(__gfx90c__) || defined(__gfx9_generic__)
 #define GCN5
-#endif // defined(__gfx900__) || defined(__gfx906__) || defined(__gfx909__) || defined(__gfx90c__)
+#endif // defined(__gfx900__) || defined(__gfx906__) || defined(__gfx909__) || defined(__gfx90c__) || defined(__gfx9_generic__)
 
 #if defined(__gfx803__)
 #define GCN4
