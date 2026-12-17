@@ -1,8 +1,20 @@
 include(ExternalProject)
 
 set(GGML_VULKAN_SHADERC_SOURCE_DIR "" CACHE PATH "Use a local Shaderc checkout with its third_party dependencies")
+option(GGML_VULKAN_SHADERC_SYSTEM "Link the system Shaderc and SPIRV-Tools libraries instead of building them" OFF)
 
 function(ggml_vk_add_shaderc)
+    if (GGML_VULKAN_SHADERC_SYSTEM)
+        # Distributions build without network access and ship Shaderc, glslang and SPIRV-Tools as shared libraries.
+        find_package(PkgConfig REQUIRED)
+        pkg_check_modules(GGML_VK_SHADERC REQUIRED IMPORTED_TARGET shaderc)
+        pkg_check_modules(GGML_VK_SPIRV_TOOLS REQUIRED IMPORTED_TARGET SPIRV-Tools-shared)
+        add_library(ggml-vulkan::shaderc INTERFACE IMPORTED)
+        set_target_properties(ggml-vulkan::shaderc PROPERTIES
+            INTERFACE_LINK_LIBRARIES "PkgConfig::GGML_VK_SHADERC;PkgConfig::GGML_VK_SPIRV_TOOLS;Threads::Threads")
+        return()
+    endif()
+
     set(build_dir "${CMAKE_BINARY_DIR}/vk-shaderc")
 
     # The private configure needs the target toolchain even when the shader metadata generator uses the host toolchain.
